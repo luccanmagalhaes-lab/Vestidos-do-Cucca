@@ -1,0 +1,74 @@
+/* ===== PALETA: modo claro (padrão) =====
+   Todas as cores ficam em variáveis; o modo escuro só troca os valores. */
+   :root {
+    --fundo: #ffffff;
+    --texto: #2b2b2b;
+    --suave: #5f5a5d;        /* texto secundário */
+    --rosa: #b3124f;         /* cor da marca / botões */
+    --rosa-fundo: #fce4ec;
+    --caixa: #f7f5f6;        /* cartões e formulários */
+    --borda: #d9d4d7;
+    --foco: #1a56db;         /* contorno de foco (teclado) */
+  }
+  /* ===== PALETA: modo escuro ===== */
+  [data-bs-theme="dark"] {
+    --fundo: #1c1b1d;
+    --texto: #f1eef0;
+    --suave: #b8b2b6;
+    --rosa: #f48fb1;
+    --rosa-fundo: #3a2430;
+    --caixa: #2a282b;
+    --borda: #4a464a;
+    --foco: #8ab4ff;
+  }
+  
+  /* ===== BASE ===== */
+  body { font-family: 'Poppins', sans-serif; background: var(--fundo); color: var(--texto); }
+  html { scroll-behavior: smooth; }
+  a { color: var(--rosa); }
+  .text-muted, #sem-resultado { color: var(--suave) !important; }
+  
+  /* WCAG: foco visível para quem usa teclado */
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  
+  /* WCAG: link "pular conteúdo" aparece só ao receber foco */
+  .pular { position: absolute; left: -999px; background: var(--rosa); color: var(--fundo); padding: 8px 14px; z-index: 100; }
+  .pular:focus { left: 8px; top: 8px; }
+  
+  /* ===== CABEÇALHO ===== */
+  .topo { position: sticky; top: 0; z-index: 10; background: var(--fundo); padding: 12px 0; border-bottom: 1px solid var(--borda); }
+  .logo { font-family: 'Playfair Display', serif; color: var(--rosa); font-size: 1.6rem; margin: 0; }
+  .topo nav a { margin-right: 16px; color: var(--texto); text-decoration: none; font-weight: 500; }
+  .topo nav a:hover { color: var(--rosa); text-decoration: underline; }
+  .acess .btn { color: var(--texto); border-color: var(--borda); }
+  
+  /* ===== CARROSSEL ===== */
+  .slide { height: 380px; background-size: cover; background-position: center; }
+  .carousel-caption { background: rgba(0, 0, 0, .7); color: #fff; border-radius: 10px; padding: 10px 16px; } /* texto branco sobre fundo escuro: contraste alto */
+  
+  /* ===== BOTÃO DA MARCA ===== */
+  .btn-rosa { background: var(--rosa); color: var(--fundo); border: none; border-radius: 50px; padding: 8px 28px; font-weight: 500; }
+  .btn-rosa:hover { filter: brightness(.9); color: var(--fundo); }
+  
+  /* ===== SEÇÕES E CAIXAS ===== */
+  .titulo-secao { font-family: 'Playfair Display', serif; text-align: center; margin: 60px 0 28px; }
+  .caixa { background: var(--caixa); border: 1px solid var(--borda); border-radius: 14px; color: var(--texto); }
+  .secao-form { max-width: 800px; margin: 70px auto 0; padding: 10px 30px 30px; }
+  
+  /* ===== ABAS (Bootstrap) com as cores do site ===== */
+  .nav-tabs .nav-link { color: var(--texto); }
+  .nav-tabs .nav-link.active { color: var(--rosa); background: var(--caixa); font-weight: 500; }
+  
+  /* ===== CARTÕES DOS VESTIDOS ===== */
+  .card-vestido { border-radius: 14px; overflow: hidden; background: var(--caixa); border: 1px solid var(--borda); height: 100%; transition: transform .25s; }
+  .card-vestido:hover { transform: translateY(-6px); }
+  .card-vestido img { width: 100%; height: 320px; object-fit: cover; }
+  .card-vestido .categoria { font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--rosa); }
+  .card-vestido .preco { font-weight: 600; font-size: 1.15rem; }
+  @media (prefers-reduced-motion: reduce) { .card-vestido { transition: none; } html { scroll-behavior: auto; } } /* acessibilidade: sem animação */
+  
+  /* ===== RODAPÉ ===== */
+  .rodape { margin-top: 80px; padding: 36px 0; text-align: center; background: var(--caixa); border-top: 1px solid var(--borda); }
+  .rodape p { margin: 4px 0; }
+  
+  @media (max-width: 576px) { .slide { height: 260px; } .topo nav a { margin-right: 10px; } }
